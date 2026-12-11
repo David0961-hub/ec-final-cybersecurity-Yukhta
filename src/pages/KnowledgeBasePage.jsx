@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import TagFilter from '../components/TagFilter';
 import VulnerabilityCard from '../components/VulnerabilityCard';
+import PhishingQuiz from '../components/PhishingQuiz';
 import {
   vulnerabilities,
   CATEGORIES,
@@ -77,7 +79,7 @@ export default function KnowledgeBasePage() {
       <PageHeader
         eyebrow="База знаний"
         title="Каталог уязвимостей и угроз"
-        description="16 типовых угроз по категориям: от SQL-инъекций до фишинга. Ищите по названию, описанию, тегам или идентификатору CWE и фильтруйте по уровню риска."
+        description="16 типовых угроз по категориям: от SQL-инъекций до фишинга. Ищите по названию, описанию, тегам или идентификатору CWE, фильтруйте по уровню риска, а клик по карточке открывает полный разбор угрозы на отдельной странице."
       />
 
       <section className="card filters" aria-label="Поиск и фильтры">
@@ -155,6 +157,22 @@ export default function KnowledgeBasePage() {
           </button>
         </div>
       )}
+
+      <section className="section" aria-labelledby="quiz-title">
+        <div className="section__head">
+          <h2 id="quiz-title" className="section__title">
+            Бонус: мини-квиз «Найди фишинговое письмо»
+          </h2>
+          <Link className="link-arrow" to="/knowledge-base/A09">
+            Разбор угрозы A09 →
+          </Link>
+        </div>
+        <p className="section__lead">
+          Четыре письма, четыре признака атаки. Выберите вариант — сразу получите проверку ответа
+          и объяснение, почему это фишинг.
+        </p>
+        <PhishingQuiz />
+      </section>
     </div>
   );
 }

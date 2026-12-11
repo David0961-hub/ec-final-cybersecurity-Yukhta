@@ -5,6 +5,8 @@ const NAV_ITEMS = [
   { to: '/', label: 'Главная', end: true },
   { to: '/password-analyzer', label: 'Анализатор паролей' },
   { to: '/knowledge-base', label: 'Уязвимости' },
+  { to: '/program', label: 'Учебный план' },
+  { to: '/contacts', label: 'FAQ и контакты' },
   { to: '/about', label: 'О проекте' },
 ];
 

@@ -1279,20 +1279,600 @@ input[type='search']::-webkit-search-cancel-button {
   margin-top: 20px;
 }
 
+/* ---------- Детальная страница угрозы (/knowledge-base/:id) ---------- */
+
+.detail__back {
+  margin-bottom: 16px;
+}
+
+.detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail__category {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.detail__tags {
+  margin-top: 16px;
+}
+
+.detail__section {
+  margin-top: 30px;
+}
+
+.detail__scenario {
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.08), rgba(16, 26, 46, 0.85));
+}
+
+.detail__cta {
+  margin-top: 34px;
+}
+
+.vuln--clickable {
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.vuln--clickable:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: var(--shadow);
+}
+
+.vuln__title a {
+  color: inherit;
+}
+
+.vuln__title a:hover {
+  color: var(--accent);
+}
+
+.vuln__open {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.section__lead {
+  max-width: 72ch;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* ---------- Учебный план (/program) ---------- */
+
+.program__intro p {
+  max-width: 78ch;
+}
+
+.program__facts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.program__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.program__fact-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.program__fact-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.program__courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+}
+
+.course__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.course__year {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.course__title {
+  font-size: 1.05rem;
+}
+
+.course__focus {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.course__subjects {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.course__subject {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.course__subject-hours {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.skill__icon {
+  display: block;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.skill__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.skill__list li::marker {
+  color: var(--accent);
+}
+
+.career__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.career__role {
+  margin-bottom: 0;
+}
+
+.career__salary {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.career__demand {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.career__tasks {
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+/* ---------- FAQ-аккордеон (/contacts) ---------- */
+
+.faq {
+  display: grid;
+  gap: 12px;
+}
+
+.faq__item {
+  background: linear-gradient(180deg, rgba(22, 34, 60, 0.55), rgba(16, 26, 46, 0.85));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.faq__item--open {
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.faq__heading {
+  font-size: inherit;
+  margin: 0;
+}
+
+.faq__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.faq__question:hover {
+  background: rgba(148, 167, 198, 0.08);
+}
+
+.faq__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--accent);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.faq__panel {
+  padding: 0 18px 18px;
+}
+
+.faq__answer {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Форма обратной связи ---------- */
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form__intro {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+
+.form__field {
+  display: grid;
+  gap: 7px;
+}
+
+.form__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form__label span {
+  color: var(--danger);
+}
+
+.form__error {
+  font-size: 0.84rem;
+  color: var(--danger);
+}
+
+.form__error::before {
+  content: '⚠ ';
+}
+
+.input--error {
+  border-color: var(--danger);
+}
+
+.input--error:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+}
+
+.form__textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.form__hint {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.form__success {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 16px 18px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: var(--radius-sm);
+}
+
+.form__success strong {
+  color: var(--ok);
+}
+
+.form__success p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.contact-card__icon {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.contact-card__value {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--accent);
+  word-break: break-word;
+}
+
+.contact-card__hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* ---------- Мини-квиз «Найди фишинговое письмо» ---------- */
+
+.quiz {
+  display: grid;
+  gap: 18px;
+}
+
+.quiz__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.quiz__score strong {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.quiz__card {
+  display: grid;
+  gap: 14px;
+}
+
+.quiz__letter-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.quiz__letter {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.quiz__letter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text-dim);
+}
+
+.quiz__letter-value {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.quiz__letter-body {
+  margin-top: 6px;
+  white-space: pre-line;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.quiz__question {
+  font-size: 1rem;
+}
+
+.quiz__options {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.quiz__option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.quiz__option:disabled {
+  cursor: default;
+}
+
+.quiz__option-key {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.quiz__option-mark {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.quiz__option--correct {
+  border-color: rgba(52, 211, 153, 0.6);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.quiz__option--correct .quiz__option-key {
+  background: rgba(52, 211, 153, 0.2);
+  color: var(--ok);
+}
+
+.quiz__option--correct .quiz__option-mark {
+  color: var(--ok);
+}
+
+.quiz__option--wrong {
+  border-color: rgba(251, 113, 133, 0.6);
+  background: rgba(251, 113, 133, 0.1);
+}
+
+.quiz__option--wrong .quiz__option-key {
+  background: rgba(251, 113, 133, 0.2);
+  color: var(--danger);
+}
+
+.quiz__option--wrong .quiz__option-mark {
+  color: var(--danger);
+}
+
+.quiz__option--muted {
+  opacity: 0.55;
+}
+
+.quiz__explanation {
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.quiz__explanation--ok {
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.quiz__explanation--fail {
+  border-color: rgba(251, 113, 133, 0.4);
+}
+
+.quiz__explanation strong {
+  color: var(--text);
+}
+
+.quiz__result {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz__result--perfect {
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.quiz__result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ---------- Адаптив ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .nav {
     gap: 2px;
   }
 
   .nav__link {
     padding: 8px 10px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
+  }
+
+  .nav__link--active::after {
+    left: 10px;
+    right: 10px;
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 920px) {
   .burger {
     display: flex;
   }
@@ -1325,7 +1905,9 @@ input[type='search']::-webkit-search-cancel-button {
   .nav__link--active::after {
     display: none;
   }
+}
 
+@media (max-width: 780px) {
   .main-content {
     padding: 28px 0 56px;
   }
@@ -1353,6 +1935,24 @@ input[type='search']::-webkit-search-cancel-button {
 
   .filters {
     padding: 16px;
+  }
+
+  .detail__meta {
+    gap: 8px;
+  }
+
+  .course__subject {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .faq__question {
+    padding: 14px 15px;
+    font-size: 0.94rem;
+  }
+
+  .faq__panel {
+    padding: 0 15px 15px;
   }
 }
 
