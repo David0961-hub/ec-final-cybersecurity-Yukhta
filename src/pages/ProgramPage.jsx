@@ -1,12 +1,68 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import TagFilter from '../components/TagFilter';
 import { DIRECTION, COURSES, SKILLS, CAREER, FACTS } from '../data/programData';
+import { pluralRu } from '../lib/format';
+
+const ALL = 'all';
+
+const normalize = (value) => value.trim().toLowerCase();
 
 /**
  * Страница «О направлении и Учебный план» (/program).
- * Все данные импортированы из src/data/programData.js и выводятся через .map().
+ * Данные импортированы из src/data/programData.js и выводятся через .map().
+ * Дополнительно: фильтр по курсам и поиск по дисциплинам и карьерным ролям.
  */
 export default function ProgramPage() {
+  const [course, setCourse] = useState(ALL);
+  const [query, setQuery] = useState('');
+
+  const courseOptions = useMemo(
+    () => [
+      { value: ALL, label: 'Все курсы', count: COURSES.length },
+      ...COURSES.map((item) => ({
+        value: item.id,
+        label: item.year,
+        count: item.subjects.length,
+      })),
+    ],
+    [],
+  );
+
+  // Курсы: дисциплины внутри карточки тоже фильтруются по запросу.
+  const visibleCourses = useMemo(() => {
+    const needle = normalize(query);
+    return COURSES.filter((item) => course === ALL || item.id === course)
+      .map((item) => ({
+        ...item,
+        subjects:
+          needle === ''
+            ? item.subjects
+            : item.subjects.filter((subject) => normalize(subject.name).includes(needle)),
+      }))
+      .filter((item) => item.subjects.length > 0);
+  }, [course, query]);
+
+  // Карьера: поиск по названию роли.
+  const visibleCareer = useMemo(() => {
+    const needle = normalize(query);
+    if (needle === '') return CAREER;
+    return CAREER.filter((item) => normalize(item.role).includes(needle));
+  }, [query]);
+
+  const subjectCount = visibleCourses.reduce((total, item) => total + item.subjects.length, 0);
+  const careerCount = visibleCareer.length;
+  const foundCount = subjectCount + careerCount;
+
+  const hasFilters = course !== ALL || normalize(query) !== '';
+  const nothingFound = hasFilters && foundCount === 0;
+
+  const reset = () => {
+    setCourse(ALL);
+    setQuery('');
+  };
+
   return (
     <div className="container">
       <PageHeader
@@ -42,25 +98,91 @@ export default function ProgramPage() {
           </Link>
         </div>
 
-        <div className="program__courses">
-          {COURSES.map((course) => (
-            <article key={course.id} className="card course">
-              <div className="course__head">
-                <span className="course__year">{course.year}</span>
-                <h3 className="course__title">{course.title}</h3>
-              </div>
-              <p className="course__focus">{course.focus}</p>
-              <ul className="course__subjects">
-                {course.subjects.map((subject) => (
-                  <li key={subject.name} className="course__subject">
-                    <span className="course__subject-name">{subject.name}</span>
-                    <span className="course__subject-hours">{subject.hours} ч</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <section className="card filters" aria-label="Фильтры учебного плана">
+          <div className="search">
+            <label className="sr-only" htmlFor="program-search">
+              Поиск по дисциплинам и карьерным ролям
+            </label>
+            <input
+              id="program-search"
+              className="input search__field"
+              type="search"
+              value={query}
+              placeholder="Поиск: криптография, пентест, аналитик SOC…"
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            {query && (
+              <button
+                type="button"
+                className="btn btn--ghost search__clear"
+                onClick={() => setQuery('')}
+              >
+                ✕
+              </button>
+            )}
+          </div>
+
+          <TagFilter
+            label="Курс"
+            options={courseOptions}
+            value={course}
+            onChange={setCourse}
+          />
+
+          <div className="filters__status">
+            <p className="filters__count" role="status">
+              {nothingFound
+                ? 'Ничего не найдено'
+                : `Найдено: ${subjectCount} ${pluralRu(subjectCount, [
+                    'дисциплина',
+                    'дисциплины',
+                    'дисциплин',
+                  ])} · ${careerCount} ${pluralRu(careerCount, [
+                    'карьерная роль',
+                    'карьерные роли',
+                    'карьерных ролей',
+                  ])}`}
+            </p>
+            {hasFilters && (
+              <button type="button" className="btn btn--ghost" onClick={reset}>
+                Сбросить фильтры
+              </button>
+            )}
+          </div>
+        </section>
+
+        {visibleCourses.length > 0 ? (
+          <div className="program__courses">
+            {visibleCourses.map((courseItem) => (
+              <article key={courseItem.id} className="card course">
+                <div className="course__head">
+                  <span className="course__year">{courseItem.year}</span>
+                  <h3 className="course__title">{courseItem.title}</h3>
+                </div>
+                <p className="course__focus">{courseItem.focus}</p>
+                <ul className="course__subjects">
+                  {courseItem.subjects.map((subject) => (
+                    <li key={subject.name} className="course__subject">
+                      <span className="course__subject-name">{subject.name}</span>
+                      <span className="course__subject-hours">{subject.hours} ч</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <p className="empty-state__icon" aria-hidden="true">
+              📚
+            </p>
+            <h3 className="empty-state__title">Дисциплин не найдено</h3>
+            <p>Попробуйте другой запрос (например, «сеть», «криптография») или смените курс.</p>
+            <button type="button" className="btn btn--primary" onClick={reset}>
+              Сбросить фильтры
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="section" aria-labelledby="skills-title">
@@ -88,19 +210,32 @@ export default function ProgramPage() {
         <h2 id="career-title" className="section__title">
           Карьера после выпуска
         </h2>
-        <div className="grid grid--two">
-          {CAREER.map((position) => (
-            <article key={position.id} className="card career">
-              <div className="career__head">
-                <h3 className="card__title career__role">{position.role}</h3>
-                <span className="tag">{position.stage}</span>
-              </div>
-              <p className="career__salary">{position.salary}</p>
-              <p className="career__demand">{position.demand}</p>
-              <p className="career__tasks">{position.tasks}</p>
-            </article>
-          ))}
-        </div>
+        {visibleCareer.length > 0 ? (
+          <div className="grid grid--two">
+            {visibleCareer.map((position) => (
+              <article key={position.id} className="card career">
+                <div className="career__head">
+                  <h3 className="card__title career__role">{position.role}</h3>
+                  <span className="tag">{position.stage}</span>
+                </div>
+                <p className="career__salary">{position.salary}</p>
+                <p className="career__demand">{position.demand}</p>
+                <p className="career__tasks">{position.tasks}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <p className="empty-state__icon" aria-hidden="true">
+              🧭
+            </p>
+            <h3 className="empty-state__title">Карьерных ролей не найдено</h3>
+            <p>По запросу «{query}» нет совпадений — сбросьте фильтр, чтобы увидеть все роли.</p>
+            <button type="button" className="btn btn--primary" onClick={reset}>
+              Сбросить фильтры
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="cta card" aria-labelledby="program-cta-title">
