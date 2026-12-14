@@ -80,10 +80,23 @@ h4 {
   line-height: 1.25;
   letter-spacing: -0.015em;
   margin: 0;
+  /* Длинные заголовки и слова не должны растягивать колонку. */
+  overflow-wrap: break-word;
 }
 
 p {
   margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* Защита от горизонтального скролла: медиа и встроенные элементы
+   не шире своего контейнера. */
+img,
+video,
+svg,
+iframe {
+  max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -332,6 +345,7 @@ code {
 
 .page-header__title {
   font-size: clamp(1.7rem, 4vw, 2.5rem);
+  overflow-wrap: break-word;
   background: linear-gradient(100deg, var(--text) 30%, var(--accent) 90%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -446,6 +460,7 @@ input[type='search']::-webkit-search-cancel-button {
 
 .range {
   width: 100%;
+  height: 24px;
   accent-color: var(--accent);
   cursor: pointer;
 }
@@ -498,6 +513,7 @@ input[type='search']::-webkit-search-cancel-button {
   font-size: clamp(2rem, 5.5vw, 3.4rem);
   letter-spacing: -0.03em;
   max-width: 18ch;
+  overflow-wrap: break-word;
 }
 
 .hero__accent {
@@ -568,6 +584,7 @@ input[type='search']::-webkit-search-cancel-button {
 
 .threat {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 14px;
   padding: 16px 18px;
@@ -948,6 +965,7 @@ input[type='search']::-webkit-search-cancel-button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  max-width: 100%;
   padding: 7px 14px;
   font-family: inherit;
   font-size: 0.88rem;
@@ -956,6 +974,7 @@ input[type='search']::-webkit-search-cancel-button {
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 999px;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: color var(--transition), background var(--transition), border-color var(--transition);
 }
@@ -1067,6 +1086,8 @@ input[type='search']::-webkit-search-cancel-button {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .badge {
@@ -1114,6 +1135,8 @@ input[type='search']::-webkit-search-cancel-button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 40px;
+  padding: 8px 0;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent);
@@ -1654,6 +1677,7 @@ input[type='search']::-webkit-search-cancel-button {
   font-family: var(--font-mono);
   font-size: 0.86rem;
   color: var(--accent);
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -1727,6 +1751,7 @@ input[type='search']::-webkit-search-cancel-button {
 .quiz__letter-body {
   margin-top: 6px;
   white-space: pre-line;
+  overflow-wrap: anywhere;
   font-family: var(--font-sans);
   font-size: 0.92rem;
   color: var(--text-muted);
@@ -1856,6 +1881,15 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* ---------- Адаптив ---------- */
 
+@media (max-width: 1100px) {
+  /* На узких десктопах ряд ссылок может не поместиться — разрешаем перенос,
+     чтобы меню не выходило за край экрана. */
+  .nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 1040px) {
   .nav {
     gap: 2px;
@@ -1872,9 +1906,23 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
-@media (max-width: 920px) {
+/* Планшеты и мобильные: вместо горизонтального ряда ссылок — бургер-меню.
+   Пункты не сжимаются и не наезжают друг на друга. */
+@media (max-width: 1000px) {
   .burger {
     display: flex;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .header__inner {
+    gap: 12px;
+    min-height: 60px;
+  }
+
+  .logo {
+    min-width: 0;
   }
 
   .nav {
@@ -1884,8 +1932,12 @@ input[type='search']::-webkit-search-cancel-button {
     right: 0;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
     gap: 4px;
-    padding: 12px;
+    padding: 10px;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
     background: rgba(10, 16, 32, 0.97);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
@@ -1898,12 +1950,30 @@ input[type='search']::-webkit-search-cancel-button {
   }
 
   .nav__link {
-    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
     font-size: 0.98rem;
   }
 
   .nav__link--active::after {
     display: none;
+  }
+}
+
+/* Планшет (768px): многоколоночные блоки — ровно 2 колонки, читаемо. */
+@media (max-width: 900px) {
+  .grid,
+  .grid--two,
+  .vuln-grid,
+  .program__courses,
+  .program__facts,
+  .report__grid,
+  .form__row,
+  .stack,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1956,26 +2026,188 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
+/* Мобильные экраны (до 640px, включая 375px) */
+@media (max-width: 640px) {
+  /* Сетки и карточки — в одну колонку */
+  .grid,
+  .grid--two,
+  .vuln-grid,
+  .program__courses,
+  .program__facts,
+  .report__grid,
+  .form__row,
+  .stack,
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Компактные отступы контейнеров и блоков */
+  .container {
+    padding: 0 16px;
+  }
+
+  .main-content {
+    padding: 24px 0 48px;
+  }
+
+  .section {
+    margin-top: 32px;
+  }
+
+  .page-header {
+    margin-bottom: 22px;
+  }
+
+  .hero {
+    padding: 16px 0 4px;
+  }
+
+  .card,
+  .analyzer {
+    padding: 16px;
+  }
+
+  .filters {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .cta {
+    margin-top: 32px;
+    padding: 24px 16px;
+  }
+
+  .empty-state {
+    padding: 32px 16px;
+  }
+
+  .threat {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .rules__item {
+    padding: 14px 14px 14px 52px;
+  }
+
+  .checklist__item,
+  .stack__item,
+  .program__fact {
+    padding: 12px 14px;
+  }
+
+  .quiz__letter,
+  .quiz__status {
+    padding: 12px 14px;
+  }
+
+  .report,
+  .report__grid {
+    gap: 18px;
+  }
+
+  /* Типографика: крупные заголовки не ломают вёрстку */
+  .hero__title {
+    font-size: clamp(1.7rem, 8vw, 2.3rem);
+  }
+
+  .page-header__title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .section__title {
+    font-size: clamp(1.15rem, 5.5vw, 1.4rem);
+  }
+
+  .empty-state__title {
+    font-size: 1.15rem;
+  }
+
+  /* Интерактивные элементы: удобная область нажатия */
+  .btn {
+    min-height: 44px;
+    padding: 12px 18px;
+  }
+
+  .chip {
+    min-height: 40px;
+    padding: 9px 16px;
+  }
+
+  .input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  .range {
+    height: 32px;
+  }
+
+  .faq__question {
+    min-height: 52px;
+  }
+
+  .details__summary {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+
+  .quiz__option {
+    min-height: 48px;
+  }
+
+  .search__clear {
+    right: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .search__field {
+    padding-right: 54px;
+  }
+
+  /* Кнопки во всю ширину — не слипаются и легко нажимаются */
+  .password-input__toggle {
+    align-self: stretch;
+  }
+
+  .analyzer__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .analyzer__generator {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form__actions .btn {
+    width: 100%;
+  }
+
+  /* В колоночной раскладке подсказка идёт обычным блоком, а не по высоте. */
+  .form__hint {
+    flex-basis: auto;
+  }
+}
+
 @media (max-width: 480px) {
   body {
     font-size: 15px;
   }
 
-  .container {
-    padding: 0 16px;
-  }
-
   .hero__actions .btn,
   .cta__actions .btn {
     width: 100%;
-  }
-
-  .rules__item {
-    padding-left: 54px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
