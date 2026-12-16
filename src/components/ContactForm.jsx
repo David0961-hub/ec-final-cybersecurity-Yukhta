@@ -99,10 +99,10 @@ export default function ContactForm() {
     <form className="form" noValidate onSubmit={handleSubmit}>
       {sent && (
         <div className="form__success" role="status">
-          <strong>✅ Сообщение отправлено.</strong>
+          <strong>✅ Сообщение принято.</strong>
           <p>
-            Спасибо! Обращение сохранено в браузере, ответ придёт на указанный email в течение
-            одного учебного дня.
+            Спасибо! Форма работает без сервера: сообщение проверено и сохранено в этом браузере,
+            наружу данные не отправлялись.
           </p>
           <button type="button" className="btn btn--ghost" onClick={reset}>
             Написать ещё раз
